@@ -1,0 +1,51 @@
+type Order {
+  id: ID
+  petId: ID
+  quantity: Int
+  shipDate: String
+  status: OrderStatus
+  complete: Boolean
+}
+
+type InventoryItem {
+  status: PetStatus!
+  count: Int!
+}
+
+enum OrderStatus {
+  placed
+  approved
+  delivered
+}
+
+input PlaceOrderInput {
+  petId: ID!
+  quantity: Int
+  shipDate: String
+  status: OrderStatus
+}
+
+extend type Query {
+  """
+  Get store inventory
+  """
+  inventory: [InventoryItem!]!
+
+  """
+  Get order by ID
+  """
+  order(id: ID!): Order
+}
+
+extend type Mutation {
+  """
+  Place an order
+  """
+  placeOrder(input: PlaceOrderInput!): Order!
+
+  """
+  Delete an order
+  """
+  deleteOrder(id: ID!): Boolean!
+}
+

@@ -1,0 +1,23 @@
+enum ErrorCode {
+  SERVICE_UNAVAILABLE
+  UPSTREAM_ERROR
+  NETWORK_ERROR
+  INTERNAL_SERVER_ERROR
+  BAD_USER_INPUT
+  UNAUTHENTICATED
+  FORBIDDEN
+  NOT_FOUND
+}
+
+type Health {
+  status: String!
+  timestamp: String!
+}
+
+extend type Query {
+  """
+  Health check endpoint
+  """
+  health: Health!
+}
+

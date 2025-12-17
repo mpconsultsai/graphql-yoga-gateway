@@ -1,0 +1,51 @@
+{
+  "name": "graphql-yoga-app",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "GraphQL Yoga application with TypeScript, security best practices, and Vitest",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "vite build && tsc --emitDeclarationOnly --declaration",
+    "start": "node dist/index.js",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "test:ui": "vitest --ui",
+    "codegen": "graphql-codegen --config codegen.ts",
+    "codegen:watch": "graphql-codegen --config codegen.ts --watch",
+    "openapi:generate:user": "openapi-ts --input ${USER_SERVICE_OPENAPI_URL:-http://localhost:3001/openapi.json} --output ./src/services/generated/user-service",
+    "openapi:generate:petstore": "openapi-ts --input https://petstore3.swagger.io/api/v3/openapi.json --output ./src/services/generated/petstore",
+    "openapi:generate": "openapi-ts"
+  },
+  "keywords": [
+    "graphql",
+    "graphql-yoga",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@escape.tech/graphql-armor": "^3.1.7",
+    "@escape.tech/graphql-armor-cost-limit": "^2.4.3",
+    "@escape.tech/graphql-armor-max-aliases": "^2.6.2",
+    "@escape.tech/graphql-armor-max-depth": "^2.4.2",
+    "@escape.tech/graphql-armor-max-directives": "^2.3.1",
+    "@escape.tech/graphql-armor-max-tokens": "^2.5.1",
+    "graphql": "^16.12.0",
+    "graphql-yoga": "^3.9.1"
+  },
+  "devDependencies": {
+    "@graphql-codegen/cli": "^6.1.0",
+    "@graphql-codegen/typescript": "^5.0.6",
+    "@graphql-codegen/typescript-operations": "^5.0.6",
+    "@graphql-codegen/typescript-resolvers": "^5.1.4",
+    "@hey-api/openapi-ts": "^0.89.0",
+    "@types/node": "^24.10.1",
+    "@vitest/coverage-v8": "^4.0.15",
+    "prettier": "^3.7.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  }
+}

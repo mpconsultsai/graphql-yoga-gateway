@@ -1,0 +1,81 @@
+type Pet {
+  id: ID
+  name: String!
+  category: Category
+  photoUrls: [String!]!
+  tags: [Tag!]
+  status: PetStatus
+}
+
+type Category {
+  id: ID
+  name: String
+}
+
+type Tag {
+  id: ID
+  name: String
+}
+
+enum PetStatus {
+  available
+  pending
+  sold
+}
+
+input CategoryInput {
+  id: ID
+  name: String
+}
+
+input TagInput {
+  id: ID
+  name: String
+}
+
+input AddPetInput {
+  name: String!
+  category: CategoryInput
+  photoUrls: [String!]!
+  tags: [TagInput!]
+  status: PetStatus
+}
+
+input UpdatePetInput {
+  id: ID!
+  name: String
+  category: CategoryInput
+  photoUrls: [String!]
+  tags: [TagInput!]
+  status: PetStatus
+}
+
+type Query {
+  """
+  Find pets by status
+  """
+  findPetsByStatus(status: PetStatus!): [Pet!]!
+
+  """
+  Find pet by ID
+  """
+  pet(id: ID!): Pet
+}
+
+type Mutation {
+  """
+  Add a new pet to the store
+  """
+  addPet(input: AddPetInput!): Pet!
+
+  """
+  Update an existing pet
+  """
+  updatePet(input: UpdatePetInput!): Pet!
+
+  """
+  Delete a pet
+  """
+  deletePet(id: ID!): Boolean!
+}
+
